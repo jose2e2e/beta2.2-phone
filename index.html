@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bazar Cavallero | Utensilios y gastronomía profesional</title>
+
+<meta name="description" content="Bazar Cavallero ofrece utensilios de cocina, afiladores y productos gastronómicos de calidad desde 1932.">
+<meta name="keywords" content="bazar, cocina, utensilios, afiladores, gastronomía, bazar cavallero">
+<meta name="author" content="Bazar Cavallero">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #faf9f7;
+  color: #2b2b2b;
+  overflow-x: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: url('fondo.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.45),
+    rgba(0,0,0,0.7)
+  );
+}
+
+.logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  max-width: 80px;
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 720px;
+  padding: 2em;
+  color: white;
+  animation: fadeInUp 1.2s ease;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  margin: 1em 0 2em;
+  opacity: 0.9;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1em;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 0.85em 2.2em;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: #c08a5a;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #a1724c;
+  transform: translateY(-3px);
+}
+
+.btn-secondary {
+  border: 2px solid white;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: #222;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: sticky;
+  top: 0;
+  background: rgba(15,15,15,0.9);
+  backdrop-filter: blur(6px);
+  text-align: center;
+  padding: 1em;
+  z-index: 1000;
+}
+
+nav a {
+  color: white;
+  font-weight: 500;
+  margin: 0 1em;
+  text-decoration: none;
+  position: relative;
+  font-size: 0.95rem;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #c08a5a;
+  bottom: -6px;
+  left: 50%;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ===== SECCIONES ===== */
+.seccion {
+  padding: 6em 2em;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.seccion h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2.8em;
+}
+
+/* ===== FONDOS ===== */
+.bg-white { background: #faf9f7; }
+.bg-soft { background: #f1efeb; }
+
+/* ===== SOBRE NOSOTROS ===== */
+.sobre-nosotros {
+  display: flex;
+  gap: 3.5em;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sobre-nosotros img {
+  max-width: 420px;
+  width: 100%;
+  border-radius: 20px;
+}
+
+.sobre-nosotros div {
+  flex: 1;
+  font-size: 1.1rem;
+  line-height: 1.9;
+}
+
+.btn-ubicacion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 1.5em;
+  padding: 0.75em 2em;
+  border-radius: 30px;
+  border: 1px solid #222;
+  background: transparent;
+  color: #222;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-ubicacion:hover {
+  background: #222;
+  color: white;
+}
+
+/* ===== MARCAS ===== */
+.marcas-wrapper {
+  overflow: hidden;
+}
+
+.marcas-track {
+  display: flex;
+  gap: 3.5em;
+  animation: scrollMarcas 32s linear infinite;
+}
+
+.marcas-track:hover {
+  animation-play-state: paused;
+}
+
+.marca img {
+  width: 140px;
+  height: 70px;
+  object-fit: contain;
+  transition: 0.35s ease;
+}
+
+.marca:hover img {
+  transform: scale(1.1);
+}
+
+@keyframes scrollMarcas {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== CONTACTO ===== */
+.contact-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.8em;
+}
+
+.contact-btn {
+  padding: 1.6em;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  text-decoration: none;
+  color: #222;
+  font-weight: 600;
+  background: #faf9f7;
+  transition: all 0.3s ease;
+}
+
+.contact-btn span {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.contact-btn:hover {
+  background: white;
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: linear-gradient(135deg, #111, #1a1a1a);
+  color: #ccc;
+  padding: 4.5em 1em 3em;
+  text-align: center;
+}
+
+.footer img {
+  max-width: 75px;
+  margin-bottom: 1em;
+}
+
+.footer .tagline {
+  color: #c08a5a;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.footer span {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* ===== ANIMACIONES ===== */
+.fade {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.9s ease;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.2rem; }
+  .hero p { font-size: 1.1rem; }
+  .sobre-nosotros { flex-direction: column; text-align: center; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="hero-overlay"></div>
+  <img src="logobazarblanco.png" class="logo" alt="Logo Bazar Cavallero" loading="lazy">
+  <div class="hero-content">
+    <h1>Bazar Cavallero</h1>
+    <p>Desde 1932 acompañando a la gastronomía profesional</p>
+    <div class="hero-buttons">
+      <a href="#marcas" class="btn-primary">Ver marcas</a>
+      <a href="#contacto" class="btn-secondary">Contactanos</a>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <a href="#sobre">Sobre Nosotros</a>
+  <a href="#marcas">Marcas</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<section class="seccion fade bg-white" id="sobre">
+  <h2>Sobre Nosotros</h2>
+  <div class="sobre-nosotros">
+    <img src="local.jpeg" alt="Local Bazar Cavallero" loading="lazy">
+    <div>
+      <p>Bazar Cavallero ofrece artículos gastronómicos de primera calidad desde 1932.</p>
+      <p>📍 Av. Avelino Rolón 2130, Boulogne Sur Mer.</p>
+      <a href="https://www.google.com/maps/place/Bazar+cavallero/" target="_blank" class="btn-ubicacion">Ver ubicación</a>
+    </div>
+  </div>
+</section>
+
+<section class="seccion fade bg-soft" id="marcas">
+  <h2>Nuestras Marcas</h2>
+
+  <div class="marcas-wrapper">
+    <div class="marcas-track">
+
+      <!-- PRIMER BLOQUE -->
+      <a href="hudson.html" class="marca">
+        <img src="logo hudson.png" alt="Hudson">
+      </a>
+      <a href="filoshark.html" class="marca">
+        <img src="logo filoshark.jpg" alt="Filoshark">
+      </a>
+      <a href="#" class="marca">
+        <img src="logo lokemeyer.png" alt="Lokemeyer">
+      </a>
+      <a href="batalu.html" class="marca">
+        <img src="logo bat-alu.jpeg" alt="Bat Alu">
+      </a>
+      <a href="#" class="marca">
+        <img src="Tramontina-Logo.png" alt="Tramontina">
+      </a>
+
+      <!-- DUPLICADO (OBLIGATORIO PARA INFINITO) -->
+      <a href="hudson.html" class="marca">
+        <img src="logo hudson.png" alt="Hudson">
+      </a>
+      <a href="filoshark.html" class="marca">
+        <img src="logo filoshark.jpg" alt="Filoshark">
+      </a>
+      <a href="#" class="marca">
+        <img src="logo lokemeyer.png" alt="Lokemeyer">
+      </a>
+      <a href="batalu.html" class="marca">
+        <img src="logo bat-alu.jpeg" alt="Bat Alu">
+      </a>
+      <a href="#" class="marca">
+        <img src="Tramontina-Logo.png" alt="Tramontina">
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="seccion fade bg-white" id="contacto">
+  <h2>Contacto</h2>
+  <div class="contact-buttons">
+    <a href="https://www.instagram.com/bazarcavallero" target="_blank" class="contact-btn">
+      📸 Instagram <span>@bazarcavallero</span>
+    </a>
+    <a href="https://wa.me/541166516717" target="_blank" class="contact-btn">
+      💬 WhatsApp <span>11 6651-6717</span>
+    </a>
+    <a href="https://www.facebook.com/bazarcavallero/?locale=es_LA" target="_blank" class="contact-btn">
+      🔵 Facebook <span>bazarcavallero</span>
+    </a>
+    <a href="https://www.google.com/maps/place/Bazar+cavallero/" target="_blank" class="contact-btn">
+      📍 Ubicación <span>Boulogne Sur Mer</span>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <img src="logobazarblanco.png" alt="Bazar Cavallero">
+  <div class="tagline">TRADICIÓN & CALIDAD</div>
+  <p>© 2023–2026 Bazar Cavallero · Todos los derechos reservados</p>
+</footer>
+
+<script>
+const elements = document.querySelectorAll('.fade');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+
+elements.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

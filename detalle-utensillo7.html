@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detalle del producto | Bazar Cavallero</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #fdfaf6;
+      color: #333;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header, footer {
+      background: linear-gradient(
+        135deg,
+        #f5e2c8 0%,
+        #d2b48c 25%,
+        #c49b75 50%,
+        #a67c52 75%,
+        #f5e2c8 100%
+      );
+      color: rgb(55, 55, 55);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      padding: 1em 2em;
+      gap: 1em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Logo y spacer con mismo ancho para balancear */
+    header img.logo,
+    header .header-spacer {
+      width: 70px;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-weight: 500;
+      font-size: 1.6em;
+      margin: 0;
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    main.detalle-container {
+      flex: 1 1 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1em;
+      overflow: hidden;
+    }
+
+    .card-detalle {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 2em;
+      padding: 1.5em;
+      width: 95%;
+      max-width: 1100px;
+      height: calc(100vh - 160px);
+      max-height: 450px;
+      box-sizing: border-box;
+    }
+
+    .imagen-contenedor {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .imagen-contenedor img {
+      width: 100%;
+      max-width: 400px;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      background-color: #f0f0f0;
+      display: block;
+    }
+
+    .detalle-info {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .detalle-info h2 {
+      margin-top: 0;
+      color: #4a403a;
+      font-size: 1.6em;
+      margin-bottom: 0.6em;
+    }
+
+    .caracteristicas {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 1.5em;
+      font-size: 1.1em;
+    }
+
+    .caracteristicas li::before {
+      content: "• ";
+      color: #4a403a;
+      font-weight: bold;
+      margin-right: 0.3em;
+    }
+
+    .btn-consultar {
+      display: inline-block;
+      background-color: #69554b;
+      color: white;
+      text-decoration: none;
+      padding: 0.6em 1.2em;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-consultar:hover {
+      background-color: #69554b;
+    }
+
+    .volver {
+      text-align: center;
+      padding: 1em;
+      background-color: #fdfaf6;
+      flex-shrink: 0;
+    }
+
+    .volver a {
+      text-decoration: none;
+      color: #4a403a;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1em;
+      flex-shrink: 0;
+    }
+
+    footer p {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5em;
+      flex-wrap: wrap;
+    }
+
+    footer p a.whatsapp {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+    }
+
+    footer p a.whatsapp img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logobazar.jpeg" alt="Logo Bazar Cavallero" class="logo" />
+    <h1>Detalle del producto</h1>
+    <div class="header-spacer"></div>
+  </header>
+
+  <main class="detalle-container">
+    <div class="card-detalle">
+      <div class="imagen-contenedor">
+        <img src="utensillo7.png" alt="Set De 7 Tablas De Cocina Para Picar Flexibles Filoshark Color Shark505" />
+      </div>
+      <div class="detalle-info">
+        <h2>Set De 7 Tablas De Cocina Para Picar Flexibles Filoshark Color Shark505</h2>
+        <ul class="caracteristicas">
+       <li>Set de tablas sin BPA, duraderas y de alta calidad.</li>
+       <li>Base antideslizante para mayor estabilidad.</li>
+       <li>Flexibles, ligeras y aptas para lavavajillas.</li>
+       <li>Fácil almacenamiento y manejo para verter alimentos.</li>
+       <li>Codificadas por color con íconos para evitar contaminación.</li>
+
+        </ul>
+        <a href="https://wa.me/541166516717" target="_blank" class="btn-consultar">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="volver">
+    <a href="filoshark.html">← Volver a Filoshark</a>
+  </div>
+
+  <footer>
+    <p>
+      Instagram: 
+      <a href="https://www.instagram.com/bazarcavallero" style="color:rgb(49, 48, 48)" target="_blank">@bazarcavallero</a>  
+      <a href="https://wa.me/541166516717" class="whatsapp" target="_blank">
+        <img src="WhatsApp logo.webp" alt="WhatsApp">
+      </a>
+    </p>
+  </footer>
+
+</body>
+</html>

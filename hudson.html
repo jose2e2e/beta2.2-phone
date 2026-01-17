@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hudson | Bazar Cavallero</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: white;
+      color: black;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      scroll-behavior: smooth; /* ✅ scroll suave */
+    }
+
+    header, footer {
+      background: linear-gradient(to right, #a1724c, #adadad);
+      color: #333;
+      text-align: center;
+      padding: 2em 1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5em;
+    }
+
+    .logo {
+      width: 90px;
+      height: auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    .subcategoria {
+      margin: 2em auto;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    .subcategoria h2 {
+      border-bottom: 1px solid #999;
+      padding-bottom: 0.5em;
+      margin-bottom: 1em;
+    }
+
+    .productos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1em;
+      justify-content: center;
+    }
+
+    .producto {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 1em;
+      width: 200px;
+      background-color: #fff;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .producto:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .producto a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .imagen-producto {
+      width: 100%;
+      height: 150px;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #fff;
+      border-radius: 8px;
+      margin-bottom: 0.5em;
+    }
+
+    .producto p {
+      color: #000;
+      font-weight: bold;
+      margin: 0.5em 0 0;
+    }
+
+    .volver {
+      text-align: center;
+      margin: 2em;
+    }
+
+    .volver a {
+      text-decoration: none;
+      color: #000;
+      border: 1px solid #000;
+      padding: 0.5em 1em;
+      border-radius: 5px;
+    }
+
+    .volver a:hover {
+      background-color: black;
+      color: white;
+    }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      cursor: pointer;
+      z-index: 1000;
+      opacity: 0;
+      animation: fadeInUp 1s forwards;
+      animation-delay: 0.5s;
+      transition: transform 0.3s;
+    }
+
+    .whatsapp img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 🧭 Menú lateral de navegación */
+    nav.menu-lateral {
+      position: fixed;
+      top: 300px;
+      left: 20px;
+      background-color: #f5f5f5;
+      border: 1px solid #ccc;
+      padding: 1em;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      z-index: 999;
+      width: 150px;
+    }
+
+    nav.menu-lateral h3 {
+      margin-top: 0;
+      font-size: 1.2em;
+      margin-bottom: 0.8em;
+      color: #333;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 0.3em;
+      text-align: center;
+    }
+
+    nav.menu-lateral a {
+      display: block;
+      margin-bottom: 0.5em;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    nav.menu-lateral a:hover {
+      color: #a1724c;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🧭 Menú lateral de navegación -->
+  <nav class="menu-lateral">
+    <h3>Productos</h3>
+    <a href="#cacerolas">Cacerolas</a>
+    <a href="#ollas">Ollas</a>
+    <a href="#biferas">Bíferas</a>
+    <a href="#jarrones">Jarrones</a>
+  </nav>
+
+  <header>
+    <a href="index.html"><img src="logobazar.jpeg" alt="Logo" class="logo" /></a>
+    <h1>Hudson</h1>
+  </header>
+
+  <!-- Sección: Cacerolas -->
+  <section class="subcategoria" id="cacerolas">
+    <h2>Cacerolas</h2>
+    <div class="productos">
+      <div class="producto">
+        <a href="detalle-cacerola1.html">
+          <div class="imagen-producto" style="background-image: url('imgcacerola-hudson.webp');"></div>
+          <p>Cacerola Olive</p>
+        </a>
+      </div>
+      <div class="producto">
+        <a href="detalle-cacerola2.html">
+          <div class="imagen-producto" style="background-image: url('imgcacerolaforjadawep.webp');"></div>
+          <p>Cacerola forjada</p>
+        </a>
+      </div>
+      <div class="producto">
+        <a href="detalle-olla3.html">
+          <div class="imagen-producto" style="background-image: url('img/olla.jpg');"></div>
+          <p>Cacerola 3</p>
+        </a>
+      </div>
+      <div class="producto">
+        <a href="detalle-olla4.html">
+          <div class="imagen-producto" style="background-image: url('img/olla.jpg');"></div>
+          <p>Cacerola 4</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección: Ollas -->
+  <section class="subcategoria" id="ollas">
+    <h2>Ollas</h2>
+    <div class="productos">
+      <div class="producto">
+        <a href="detalle-olla.html">
+          <div class="imagen-producto" style="background-image: url('img/olla.jpg');"></div>
+          <p>Olla de acero inoxidable</p>
+        </a>
+      </div>
+      <div class="producto">
+        <a href="detalle-olla2.html">
+          <div class="imagen-producto" style="background-image: url('img/olla2.jpg');"></div>
+          <p>Olla antiadherente 20cm</p>
+        </a>
+      </div>
+      <div class="producto">
+        <a href="detalle-olla3.html">
+          <div class="imagen-producto" style="background-image: url('img/olla3.jpg');"></div>
+          <p>Olla de aluminio fundido 28cm</p>
+        </a>
+      </div>
+      <div class="producto">
+        <a href="detalle-olla4.html">
+          <div class="imagen-producto" style="background-image: url('img/olla4.jpg');"></div>
+          <p>Olla esmaltada con tapa de vidrio</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección: Bíferas -->
+  <section class="subcategoria" id="biferas">
+    <h2>Bíferas</h2>
+    <div class="productos">
+      <div class="producto">
+        <a href="detalle-bifera.html">
+          <div class="imagen-producto" style="background-image: url('img/bifera.jpg');"></div>
+          <p>Bífera de hierro fundido</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección: Jarrones -->
+  <section class="subcategoria" id="jarrones">
+    <h2>Jarrones</h2>
+    <div class="productos">
+      <div class="producto">
+        <a href="detalle-jarron.html">
+          <div class="imagen-producto" style="background-image: url('img/jarron.jpg');"></div>
+          <p>Jarrón cerámico decorativo</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="volver">
+    <a href="index.html">← Volver al inicio</a>
+  </div>
+
+  <footer>
+    <p>
+      Instagram: <a href="https://www.instagram.com/bazarcavallero" style="color:#333" target="_blank">@bazarcavallero</a> |
+      WhatsApp: 11 6651-6717
+    </p>
+  </footer>
+
+  <a href="https://wa.me/541166516717" class="whatsapp" target="_blank">
+    <img src="WhatsApp logo.webp" alt="WhatsApp">
+  </a>
+
+</body>
+</html>

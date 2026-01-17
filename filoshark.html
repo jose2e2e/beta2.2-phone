@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filoshark | Bazar Cavallero</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BASE ===== */
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#f4f4f4;
+  color:#222;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:linear-gradient(135deg,#0f0f0f,#1c1c1c);
+  padding:1em;
+  text-align:center;
+}
+
+.brand{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:.7em;
+  text-decoration:none;
+  color:white;
+}
+
+.brand img{width:60px}
+.brand h1{margin:0;font-size:2em}
+@media(max-width:768px){
+  header{
+    padding:1.6em 1em;
+  }
+
+  .brand h1{
+    font-size:1.7em;
+  }
+}
+
+/* ===== MENU LATERAL ===== */
+.menu-lateral{
+  position:fixed;
+  top:200px;
+  left:15px;
+  background:white;
+  padding:1em;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
+  z-index:500;
+}
+
+.menu-lateral h3{text-align:center;margin-bottom:.6em}
+
+.menu-lateral a{
+  display:block;
+  text-decoration:none;
+  color:#222;
+  font-weight:600;
+  margin:.4em 0;
+  padding:.35em .5em;
+  border-radius:8px;
+  transition:.25s;
+}
+
+.menu-lateral a:hover{
+  background:#f4f1ed;
+  color:#c08a5a;
+  transform:translateX(6px);
+}
+
+/* ===== SECCIONES ===== */
+.subcategoria{
+  max-width:1200px;
+  margin:auto;
+  padding:4em 1em;
+}
+
+.subcategoria:nth-child(even){background:#fff}
+
+.subcategoria h2{
+  text-align:center;
+  font-size:2.1em;
+  margin-bottom:2em;
+}
+
+.subcategoria h2::after{
+  content:"";
+  width:60px;
+  height:3px;
+  background:#c08a5a;
+  display:block;
+  margin:12px auto 0;
+}
+
+/* ===== PRODUCTOS ===== */
+.productos{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:1.4em;
+}
+
+.producto{
+  width:210px;
+  background:white;
+  border-radius:16px;
+  padding:1em;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.12);
+  transition:.35s;
+}
+
+.producto:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 45px rgba(0,0,0,.2);
+}
+
+.producto a{text-decoration:none;color:inherit}
+
+.imagen-producto{
+  width:100%;
+  height:150px;
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+  margin-bottom:.7em;
+}
+
+.producto p{font-size:.9em;font-weight:600}
+
+/* ===== CARRUSEL ===== */
+.carrusel-contenedor{
+  position:relative;
+  max-width:1100px;
+  margin:auto;
+  padding:0 60px;
+}
+
+.carrusel{
+  display:flex;
+  gap:1.2em;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+}
+
+.carrusel::-webkit-scrollbar{display:none}
+
+.carrusel .producto{
+  flex:0 0 230px;
+}
+
+/* ===== FLECHAS ===== */
+.flecha{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:white;
+  border:none;
+  font-size:1.8em;
+  border-radius:50%;
+  padding:.25em .6em;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,.25);
+  transition:.3s;
+  z-index:10;
+}
+
+.flecha:hover{background:#c08a5a;color:white}
+.flecha.izquierda{left:0}
+.flecha.derecha{right:0}
+
+/* ===== VOLVER ===== */
+.volver{text-align:center;margin:3em}
+.volver a{
+  background:#111;
+  color:white;
+  padding:.7em 1.6em;
+  border-radius:30px;
+  text-decoration:none;
+}
+.volver a:hover{background:#c08a5a}
+
+/* ===== FOOTER ===== */
+footer{
+  background:linear-gradient(135deg,#111,#1b1b1b);
+  color:#ccc;
+  padding:3em 1em;
+  text-align:center;
+}
+
+footer a{color:#c08a5a;text-decoration:none;font-weight:600}
+@media(max-width:768px){
+  footer{
+    padding:3.5em 1.2em;
+    font-size:.95em;
+  }
+}
+
+/* ===== WHATSAPP ===== */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:55px;
+}
+.whatsapp img{width:100%}
+
+/* ===== RESPONSIVE (CELULAR) ===== */
+@media(max-width:768px){
+
+  .menu-lateral{display:none}
+
+  /* flechas fuera */
+  .flecha{display:none}
+
+  /* carrusel pasa a grilla */
+  .carrusel{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    overflow:visible;
+  }
+
+  .carrusel .producto{
+    flex:none;
+    width:100%;
+  }
+
+  .carrusel-contenedor{padding:0}
+}
+@media(max-width:768px){
+
+  body{
+    background:#f6f6f6;
+  }
+
+  .subcategoria{
+    padding:3em 1em;
+  }
+
+  .producto{
+    padding:1.2em;
+  }
+
+  .imagen-producto{
+    height:170px;
+  }
+
+}
+.categorias-mobile{
+  display:none;
+}
+
+@media(max-width:768px){
+  .categorias-mobile{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:.8em;
+    padding:1.2em;
+  }
+
+  .categorias-mobile a{
+    background:white;
+    text-align:center;
+    padding:.9em;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:600;
+    color:#222;
+    box-shadow:0 6px 18px rgba(0,0,0,.12);
+    transition:.3s;
+  }
+
+  .categorias-mobile a:active{
+    transform:scale(.96);
+    background:#c08a5a;
+    color:white;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="menu-lateral">
+  <h3>Productos</h3>
+  <a href="#Mandiolas">Mandiolas</a>
+  <a href="#Utensillos">Utensillos</a>
+  <a href="#Afiladores">Afiladores</a>
+  <a href="#Piedras">Piedras</a>
+  <a href="#Sartenes">Sartenes</a>
+  <a href="#Biferas">Biferas</a>
+</nav>
+
+<header>
+  <a href="index.html" class="brand">
+    <img src="logobazarblanco.png">
+    <h1>Filoshark</h1>
+  </a>
+</header>
+
+<div class="categorias-mobile">
+  <a href="#Mandiolas">Mandiolas</a>
+  <a href="#Utensillos">Utensillos</a>
+  <a href="#Afiladores">Afiladores</a>
+  <a href="#Piedras">Piedras</a>
+  <a href="#Sartenes">Sartenes</a>
+  <a href="#Biferas">Biferas</a>
+</div>
+
+<!-- =================== SECCIONES =================== -->
+
+<!-- Mandiolas -->
+<section class="subcategoria" id="Mandiolas">
+  <h2>Mandiolas</h2>
+  <div class="productos">
+    <div class="producto"><a href="detalle-mandiolas1.html"><div class="imagen-producto" style="background-image: url('mandiolanegrayverde1.wep.webp');"></div><p>Mandolina Filoshark Cortador Rallador Picador Verduras</p></a></div>
+    <div class="producto"><a href="detalle-mandiola2.html"><div class="imagen-producto" style="background-image: url('Mandiolaroja2.webp');"></div><p>Mandolina Filoshark Cortador Rallador Picador 7 En 1</p></a></div>
+    <div class="producto"><a href="detalle-mandiola3.html"><div class="imagen-producto" style="background-image: url('mandiola3.webp');"></div><p>Picadora Filoshark Triturador Cortador Vegetales Manual</p></a></div>
+    <div class="producto"><a href="detalle-mandiola4.html"><div class="imagen-producto" style="background-image: url('mandiola4.webp');"></div><p>Mandolina Filoshark Cortador Picador Verdura Tupper Rallador</p></a></div>
+  </div>
+</section>
+
+<!-- Utensillos -->
+<section class="subcategoria" id="Utensillos">
+<h2>Utensillos</h2>
+<div class="carrusel-contenedor">
+  <button class="flecha izquierda" onclick="moverCarrusel('utensillos', -1)">❮</button>
+  <div class="carrusel" id="utensillos">
+    <!-- Aquí van todos los productos de Utensillos como en tu código -->
+    <div class="producto"><a href="detalle-utensillo1.html"><div class="imagen-producto" style="background-image:url('utensillo1.webp');"></div><p>Abrelatas Profesional Filoshark Acero Abre Latas Y Botellas Color Negro</p></a></div>
+    <div class="producto"><a href="detalle-utensillo2.html"><div class="imagen-producto" style="background-image:url('utensillo2.png');"></div><p>Cepillo Para Lavar Platos Dispensador Detergente Filoshark Color Negro</p></a></div>
+    <div class="producto"><a href="detalle-utensillo3.html"><div class="imagen-producto" style="background-image:url('utensillo3.png');"></div><p>Pelapapas Pelador Juliana Filoshark Cuchillas Acero 3 En 1</p></a></div>
+    <div class="producto"><a href="detalle-utensillo4.html"><div class="imagen-producto" style="background-image:url('utensillo4.jpg');"></div><p>Filoshark Shark513 lunchera vianda 5 divisiones hermetica color verde</p></a></div>
+    <div class="producto"><a href="detalle-utensillo5.html"><div class="imagen-producto" style="background-image:url('utensillo5.jpg');"></div><p>Kit X24 Utensilios De Cocina Filoshark Silicona Mango Madera</p></a></div>
+    <div class="producto"><a href="detalle-utensillo6.html"><div class="imagen-producto" style="background-image:url('utensillo6.webp');"></div><p>Set De Tabla De Picar X4 Con Base Soporte Colores Pp</p></a></div>
+    <div class="producto"><a href="detalle-utensillo7.html"><div class="imagen-producto" style="background-image:url('utensillo7.png');"></div><p>Set De 7 Tablas De Cocina Para Picar Flexibles Filoshark Color Shark505</p></a></div>
+    <div class="producto"><a href="detalle-utensillo8.html"><div class="imagen-producto" style="background-image:url('utensillo8.webp');"></div><p>Pelapapas Pelador De Verduras Mango Ergonomico Filoshark Color Negro</p></a></div>
+  </div>
+  <button class="flecha derecha" onclick="moverCarrusel('utensillos', 1)">❯</button>
+</div>
+</section>
+
+<!-- Afiladores -->
+<section class="subcategoria" id="Afiladores">
+<h2>Afiladores</h2>
+<div class="carrusel-contenedor">
+  <button class="flecha izquierda" onclick="moverCarrusel('afiladores', -1)">❮</button>
+  <div class="carrusel" id="afiladores">
+    <!-- Aquí van todos los productos de Afiladores como en tu código -->
+    <div class="producto"><a href="detalle-afilador1.html"><div class="imagen-producto" style="background-image:url('afilador1.png');"></div><p>Afilador De Cuchillos Y Tijera Ajuste De Angulo Filoshark Color Negro</p></a></div>
+    <div class="producto"><a href="detalle-afilador2.html"><div class="imagen-producto" style="background-image:url('afilador2.png');"></div><p>Afilador De Cuchillos Tijeras Filoshark 4 En 1 Acero Inox</p></a></div>
+    <div class="producto"><a href="detalle-afilador3.html"><div class="imagen-producto" style="background-image:url('afilador3.png');"></div><p>Afilador De Cuchillos Y Tijeras 5 En 1 Filoshark</p></a></div>
+    <div class="producto"><a href="detalle-afilador4.html"><div class="imagen-producto" style="background-image:url('afilador4.jpg');"></div><p>Afilador De Cuchillos Tijeras Premium 4 En 1 Acero Ceramica Filoshark Shark400</p></a></div>
+    <div class="producto"><a href="detalle-afilador5.html"><div class="imagen-producto" style="background-image:url('afilador5.jpg');"></div><p>Afilador De Cuchillos Rodante Rodillo De Diamante Filoshark</p></a></div>
+    <div class="producto"><a href="detalle-afilador6.html"><div class="imagen-producto" style="background-image:url('afilador6.jpg');"></div><p>Afilador De Cuchillos Negro 3 Ranuras</p></a></div>
+    <div class="producto"><a href="detalle-afilador7.html"><div class="imagen-producto" style="background-image:url('afilador7.jpg');"></div><p>Guía De Angulo De Afilado Para Cuchillos</p></a></div>
+  </div>
+  <button class="flecha derecha" onclick="moverCarrusel('afiladores', 1)">❯</button>
+</div>
+</section>
+
+<!-- Piedras -->
+<section class="subcategoria" id="Piedras">
+<h2>Piedras</h2>
+<div class="carrusel-contenedor">
+  <button class="flecha izquierda" onclick="moverCarrusel('piedras', -1)">❮</button>
+  <div class="carrusel" id="piedras">
+    <!-- Aquí van todos los productos de Piedras -->
+    <div class="producto"><a href="detalle-piedra1.html"><div class="imagen-producto" style="background-image:url('piedra1.png');"></div><p>Piedra De Afilar Filoshark 120 240 Al Agua</p></a></div>
+    <div class="producto"><a href="detalle-piedra2.html"><div class="imagen-producto" style="background-image:url('piedra2.webp');"></div><p>Piedra De Afilar Filoshark 5000 10000 Base De Bambú Y Extras</p></a></div>
+    <div class="producto"><a href="detalle-piedra3.html"><div class="imagen-producto" style="background-image:url('piedra3.webp');"></div><p>Piedra De Afilar Diamantada 360/600 Filoshark Con Base Color Gris</p></a></div>
+    <div class="producto"><a href="detalle-piedra4.html"><div class="imagen-producto" style="background-image:url('piedra4.webp');"></div><p>Piedra De Afilar Diamantada Filoshark 400 1000 Con Base</p></a></div>
+    <div class="producto"><a href="detalle-piedra5.html"><div class="imagen-producto" style="background-image:url('piedra5.webp');"></div><p>Piedra De Afilar Diamantada Filoshark 600 1200 Con Base</p></a></div>
+    <div class="producto"><a href="detalle-piedra6.html"><div class="imagen-producto" style="background-image:url('piedra6.webp');"></div><p>Piedra De Afilar Filoshark 112- 1000/6000 - Base De Bambú</p></a></div>
+    <div class="producto"><a href="detalle-piedra7.html"><div class="imagen-producto" style="background-image:url('piedra7.webp');"></div><p>Piedra De Afilar Filoshark 5000 10000 Base De Bambú Y Extras</p></a></div>
+    <div class="producto"><a href="detalle-piedra8.html"><div class="imagen-producto" style="background-image:url('piedra8.webp');"></div><p>Piedra De Afilar Filoshark Shark113 1000/6000 Base De Silicona</p></a></div>
+    <div class="producto"><a href="detalle-piedra9.html"><div class="imagen-producto" style="background-image:url('piedra9.webp');"></div><p>Piedra De Afilar Filoshark - 3000/8000 - Base De Silicona -</p></a></div>
+    <div class="producto"><a href="detalle-piedra10.html"><div class="imagen-producto" style="background-image:url('piedra10.webp');"></div><p>Piedra De Afilar Filoshark 400 1000 Base De Silicona + Guia</p></a></div>
+    <div class="producto"><a href="detalle-piedra11.html"><div class="imagen-producto" style="background-image:url('piedra11.webp');"></div><p>Set Piedras De Afilar Filoshark 400 1000 3000 8000 7 En 1</p></a></div>
+    <div class="producto"><a href="detalle-piedra12.html"><div class="imagen-producto" style="background-image:url('piedra12.webp');"></div><p>Piedra De Afilar Filoshark 240 800 Base De Silicona + Guia Color Naranja</p></a></div>
+  </div>
+  <button class="flecha derecha" onclick="moverCarrusel('piedras', 1)">❯</button>
+</div>
+</section>
+
+<!-- Sartenes -->
+<section class="subcategoria" id="Sartenes">
+<h2>Sartenes</h2>
+<div class="productos">
+  <div class="producto"><a href="detalle-Sarten1filo.html"><div class="imagen-producto" style="background-image: url('sarten1.webp');"></div><p>Sarten Linklife Aluminio Forjado 20cm Antiadherente Acero</p></a></div>
+  <div class="producto"><a href="detalle-Sarten2filo.html"><div class="imagen-producto" style="background-image: url('sarten2.png');"></div><p>Sarten Linklife Aluminio Forjado 24cm Antiadherente Acero</p></a></div>
+  <div class="producto"><a href="detalle-Sarten3filo.html"><div class="imagen-producto" style="background-image: url('sarten3.png');"></div><p>Sarten Linklife Aluminio Forjado 28cm Antiadherente Acero</p></a></div>
+</div>
+</section>
+
+<!-- Biferas -->
+<section class="subcategoria" id="Biferas">
+<h2>Biferas</h2>
+<div class="productos">
+  <div class="producto"><a href="detalle-Biferafilo.html"><div class="imagen-producto" style="background-image: url('bifera1.png');"></div><p>Bifera Linklife Aluminio Forjado 28cm Antiadherente Acero</p></a></div>
+</div>
+</section>
+
+<!-- Volver -->
+<div class="volver">
+  <a href="index.html">← Volver al inicio</a>
+</div>
+
+<!-- Footer -->
+<footer>
+<p>
+📸 <a href="https://www.instagram.com/bazarcavallero" target="_blank">Instagram</a> ·
+🔵 <a href="https://www.facebook.com/bazarcavallero/?locale=es_LA" target="_blank">Facebook</a> ·
+📍 <a href="https://www.google.com/maps/place/Bazar+cavallero/" target="_blank">Ubicación</a>
+</p>
+<p style="margin-top:.6em;font-size:.85em">© Bazar Cavallero</p>
+</footer>
+
+<!-- Whatsapp -->
+<a href="https://wa.me/541166516717" class="whatsapp" target="_blank">
+  <img src="WhatsApp logo.webp">
+</a>
+
+<script>
+function moverCarrusel(id,dir){
+  if(window.innerWidth <= 768) return;
+  const c=document.getElementById(id);
+  const p=c.querySelector('.producto');
+  if(!p) return;
+  const gap=parseInt(getComputedStyle(c).gap)||0;
+  c.scrollBy({
+    left:(p.offsetWidth+gap)*3*dir,
+    behavior:'smooth'
+  });
+}
+</script>
+
+</body>
+</html>
+
